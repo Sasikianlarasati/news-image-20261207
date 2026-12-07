@@ -47,6 +47,8 @@ def main():
                 if not chunk:
                     break
                 dst.write(chunk)
+            dst.flush()
+            os.fsync(dst.fileno())
         if sha256_of(tmp_path) != source_hash or os.path.getsize(tmp_path) != source_size:
             print("error: temp copy failed verification (hash or size)", file=sys.stderr)
             os.unlink(tmp_path)
@@ -62,6 +64,7 @@ def main():
         print("error: destination does not match source", file=sys.stderr)
         return 1
 
+    print("source: %s" % SOURCE)
     print("destination: %s" % DEST)
     print("bytes: %d" % source_size)
     print("sha256: %s" % source_hash)
